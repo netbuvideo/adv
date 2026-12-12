@@ -1,6 +1,9 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {HookAd, HOOK_FRAMES, GAMEPLAY_FRAMES} from './HookAd';
+import {RelaxAd, RELAX_HOOK, GAMEPLAY} from './RelaxAd';
+const visuals = ['pendulum', 'paint', 'tiles'] as const;
+const modes = ['before', 'with'] as const;
 
 const hooks = ['challenge', 'chat', 'calm'] as const;
 const langs = ['tr', 'en'] as const;
@@ -10,5 +13,8 @@ export const Root: React.FC = () => (
     {hooks.flatMap((hook) => langs.map((lang) => (
       <Composition key={`${hook}-${lang}`} id={`${hook}-${lang}`} component={HookAd} durationInFrames={HOOK_FRAMES + GAMEPLAY_FRAMES} fps={30} width={1080} height={1920} defaultProps={{lang, hook}} />
     )))}
+    {visuals.flatMap((visual) => modes.flatMap((mode) => langs.map((lang) => (
+      <Composition key={`${visual}-${mode}-${lang}`} id={`relax-${visual}-${mode}-${lang}`} component={RelaxAd} durationInFrames={RELAX_HOOK + GAMEPLAY} fps={30} width={1080} height={1920} defaultProps={{visual, mode, lang}} />
+    ))))}
   </>
 );
